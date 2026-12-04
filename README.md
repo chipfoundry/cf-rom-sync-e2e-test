@@ -45,3 +45,13 @@ Both images are test patterns, not real firmware. `boot.hex` is `(7*i + 3) & 0xF
 
 - `cf push` uploads `rom/` (SFTP, `--https`) and `cf push --remote` requires the images to be committed.
 - `cf precheck` runs the ROM Image check: each `CF_ROM_SYNC__<tag>` instance needs `rom/CF_ROM_SYNC__<tag>.rom`, and every image needs a cell using it.
+
+## IP model
+
+This project uses the public abstracts (`ip/CF_SRAM_1024x32/`, and the `CF_ROM_SYNC` views under `build/`). The full geometry lives only in the vault and is substituted at tapeout.
+
+Tagged ROMs (`CF_ROM_SYNC__<tag>`) map to `rom/CF_ROM_SYNC__<tag>.rom` at transfer. They don't need their own vault manifest entries. The source docs are:
+
+- `chipignite-ip/chipfoundry-ip-packager/REQUIREMENTS.md` and `RELEASE.md`
+- `chipignite-platform/tapeout-tools/docs/foundry-delivery/commercial-ip-merge.md`
+- `chipignite-platform/tapeout-tools/docs/infineon-ip-packager/SROM_PROGRAM.md`
