@@ -1,0 +1,12 @@
+{
+  "pdk": "sky130A",
+  "project": {
+    "name": "cf-rom-sync-e2e-test",
+    "type": "digital",
+    "user": "local",
+    "version": "1",
+    "description": "End-to-end test: two tagged CF_ROM_SYNC instances (boot, data1) with their images in rom/.",
+    "user_project_wrapper_hash": "",
+    "submission_state": "Draft"
+  }
+}
